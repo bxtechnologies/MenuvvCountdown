@@ -22,6 +22,7 @@ import {
   Clock
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { Analytics } from '@vercel/analytics/react';
 import { MenuvvLogo } from './components/MenuvvLogo';
 import { MenuvvWord } from './components/MenuvvWord';
 import { GoTallStyleDevice } from './components/GoTallStyleDevice';
@@ -389,6 +390,9 @@ export default function App() {
 
       {/* 10. CHECKOUT MODAL */}
       <CheckoutModal isOpen={isCheckoutOpen} onClose={() => setIsCheckoutOpen(false)} />
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }
