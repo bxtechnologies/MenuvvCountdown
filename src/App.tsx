@@ -167,7 +167,8 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen w-full bg-[#07090E] text-slate-100 relative overflow-x-hidden selection:bg-[#38B34A]/30 selection:text-emerald-200 font-sans">
+    <>
+      <div className="min-h-screen w-full bg-[#07090E] text-slate-100 relative overflow-x-hidden selection:bg-[#38B34A]/30 selection:text-emerald-200 font-sans">
       
       {/* GoTall-style Ambient Glowing Mesh Background with brand green #38B34A */}
       <div className="fixed inset-0 bg-deep-mesh pointer-events-none -z-20" />
@@ -370,25 +371,27 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* 7. RECURRING LAUNCH OFFER POPUP (Appears every 2 mins) */}
-      <RecurringOfferModal
-        isOpen={isRecurringModalOpen}
-        onClose={() => setIsRecurringModalOpen(false)}
-        onClaim={() => {
-          setIsRecurringModalOpen(false);
-          handleStartCheckout('Recurring Exit Popup');
-        }}
-      />
-
-      {/* 8. FLOATING SUPPORT BUTTON (Follows scroll, hides when Support section is in view) */}
-      <FloatingSupportButton />
-
-      {/* 9. FLOATING SCROLL TO TOP BUTTON (Bottom center, appears after scrolling) */}
-      <ScrollToTopButton />
-
-      {/* 10. CHECKOUT MODAL */}
-      <CheckoutModal isOpen={isCheckoutOpen} onClose={() => setIsCheckoutOpen(false)} />
     </div>
+
+    {/* Fixed elements outside overflow-x-hidden container for mobile fixed positioning */}
+    {/* 7. RECURRING LAUNCH OFFER POPUP (Appears every 2 mins) */}
+    <RecurringOfferModal
+      isOpen={isRecurringModalOpen}
+      onClose={() => setIsRecurringModalOpen(false)}
+      onClaim={() => {
+        setIsRecurringModalOpen(false);
+        handleStartCheckout('Recurring Exit Popup');
+      }}
+    />
+
+    {/* 8. FLOATING SUPPORT BUTTON (Follows scroll, hides when Support section is in view) */}
+    <FloatingSupportButton />
+
+    {/* 9. FLOATING SCROLL TO TOP BUTTON (Bottom center, appears after scrolling) */}
+    <ScrollToTopButton />
+
+    {/* 10. CHECKOUT MODAL */}
+    <CheckoutModal isOpen={isCheckoutOpen} onClose={() => setIsCheckoutOpen(false)} />
+    </>
   );
 }
