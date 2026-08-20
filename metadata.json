@@ -1,0 +1,6 @@
+{
+  "name": "Menuvv - WhatsApp Rate Card & Quotes",
+  "description": "High-converting countdown landing page and interactive rate card generator for Menuvv, empowering service businesses to turn WhatsApp chats into clear, structured orders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
